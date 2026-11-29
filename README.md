@@ -9,7 +9,7 @@
 | 作業中の判断・必須参照 | [共通入口](CLAUDE.md)、[用途別guide](docs/guides/)、[委譲と作業領域](docs/architecture/subagent-workspace.md) |
 | 専門手順・実行資産 | [配布するSkill](skills/)、[native role](agents/)、[hook登録](settings.example.json)と[スクリプト](hooks/) |
 | 親・子の設定 | [共有config例](settings.example.json)、[MCP設定例](mcp.example.json) |
-| 導入・診断、記入例 | [用途別runbook](docs/runbooks/)、[ADR・review記録の記入例](templates/)（任意） |
+| 導入・診断、記入例 | [用途別runbook](docs/runbooks/)、[ADR・レビュー記録・PR本文の記入例](templates/)（任意） |
 | 過去の判断と公開版 | [ADR](docs/adr/)、[版別リリースノート](docs/releases/README.md)（変更に伴う影響） |
 
 ## このrepositoryの管理先とリリース境界
@@ -18,7 +18,7 @@
 
 ### 本repositoryの開発・リリース境界
 
-- `vMAJOR.MINOR.PATCH` タグが指すcommitを配布版とする。タグのないcommitやbranch上の途中状態は互換保証の対象としない。
+- リリースにはGitタグとリリースノートが必要である。`vMAJOR.MINOR.PATCH` タグが指すコミットを配布版とし、タグのないコミットやブランチ上の途中状態は互換保証の対象としない。
 - 維持するのは各タグのリリースノートで明示した利用者向け契約であり、実装全体ではない。
 - 破壊的な契約変更はmajor、互換な変更はminorまたはpatchを上げて新しいタグへ記録する。リリースごとに [一覧](docs/releases/README.md) と `docs/releases/vMAJOR.MINOR.PATCH.md` を更新し、変更内容とその互換性・移行・利用・安全上の影響を記録する。
 
@@ -40,14 +40,14 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 共通文書の読取先は実行ユーザーのhome直下の `~/.claude/`。直接checkoutするか、別checkoutから次の配布物を同じ相対配置にコピー・linkする。配布元を編集しても、別の端末配置は更新されない。
 
-- `CLAUDE.md`、`docs/guides/` 全体、`docs/architecture/subagent-workspace.md`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `CLAUDE_CONFIG_DIR` の同名文書で埋めない。
+- `CLAUDE.md`、`docs/guides/` 全体、`docs/architecture/subagent-workspace.md`、`templates/`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `CLAUDE_CONFIG_DIR` の同名文書で埋めない。
 
 - WithMateのGlossary／SessionのHTTP接続とmanaged `withmate-glossary` SkillはWithMateが供給する。通常の導入で手動登録・forkや短命tokenの永続化はしない。Glossaryの手動STDIOはrunbookの開発・診断用途に限る。通常子の選定・配送は[協同guide](docs/guides/withmate-collaboration.md)、Worktreeの配置先決定と実体の確認は[作業領域guide](docs/architecture/subagent-workspace.md#git-worktreeの配置)に従う。端末固有の方針ファイルは配布・自動移行しない。
 - WithMateでの[メモと共有資料](docs/guides/withmate.md#sessionfolderとcrew-folder)、[自Sessionの固定指示](docs/guides/withmate.md#自sessionのsession-instructions)、[merge先別のPR経路と承認条件](docs/guides/development.md#withmateでのmerge)は各guideに従う。
 
 ### 導入と更新
 
-個人用の配置先は実行ユーザーのhome直下の `~/.claude/`。ここで直接checkoutしている場合は、branch・remoteと既存差分を確かめ、対象の配布commitへfast-forwardできるときに更新する。別checkout・正式タグのsource archiveから手動配置する場合は、`CLAUDE.md`、本README、`docs/`、`agents/`、自主管理の各Skill、`hooks/`、設定例を同じ相対配置で揃える。第三者のLICENSE・NOTICEと参照資産を含め、同名の個人変更があれば差分を確認する。設定ディレクトリ全体を置き換えない。
+個人用の配置先は実行ユーザーのhome直下の `~/.claude/`。ここで直接checkoutしている場合は、branch・remoteと既存差分を確かめ、対象の配布commitへfast-forwardできるときに更新する。別checkout・正式タグのsource archiveから手動配置する場合は、`CLAUDE.md`、本README、`docs/`、`templates/`、`agents/`、自主管理の各Skill、`hooks/`、設定例を同じ相対配置で揃える。第三者のLICENSE・NOTICEと参照資産を含め、同名の個人変更があれば差分を確認する。設定ディレクトリ全体を置き換えない。
 
 `settings.example.json` は必要な項目だけを利用者の `settings.json` へ統合するための例であり、実設定ではない。`skills/synced/`、WithMate管理の `skills/withmate-glossary/`、個人の認証・MCP登録・Memory・履歴・ローカル方針・cacheは配布しない。既存の登録やworkspaceの信頼状態を更新のために変更しない。
 
@@ -92,7 +92,9 @@ Claude nativeの開始値は[設定例](settings.example.json)の親Sonnet 5.5/m
 
 この配布元のcheckoutで、Python 3.12とPowerShell 7（`pwsh`）を使う。有効にする前に `git config --show-origin --get core.hooksPath` で既存の設定を確認し、別のhookがある場合は上書きせず併用方法を決める。このrepositoryの既存設定と競合しなければ `git config --local core.hooksPath .githooks` で有効化できる。同じGit repositoryのworktreeにも影響する。設定を変えずに一度だけ使う場合は `git -c core.hooksPath=.githooks commit`、事前に同じ検査を手動で行う場合は `python -B -X utf8 scripts/check-repo.py --staged` を使う。
 
-staged差分の空白・競合マーカーと、このrepositoryの検査スクリプトで追加・変更したPython宣言のdocstringを検査する。外部由来の `natural-japanese` はdocstring検査に含めず、関連する変更ではPythonの構文と同梱fixtureによる実行例を確認する。設定例・通知hookの変更では、公開の設定例とテスト用入力で入出力を確認する。本文コメントの意味はreviewで確認する。CIは変更差分を検査し、Windows・Ubuntuで維持対象の検査を実行する。Git hookはClaudeの実行時設定とは別で、チェックアウトしただけでは有効にならない。
+ステージ済み差分の空白と競合マーカーを検査する。この配布元固有の検査として、検査スクリプトで追加・変更したPython宣言のdocstringも確認する。この検査は配布先には求めない。外部由来の `natural-japanese` はdocstring検査に含めず、関連する変更ではPythonの構文と同梱fixtureによる実行例を確認する。設定例・通知hookの変更では、公開の設定例とテスト用入力で入出力を確認する。CIは変更差分を検査し、Windows・Ubuntuで維持対象の検査を実行する。Git hookはClaudeの実行時設定とは別で、チェックアウトしただけでは有効にならない。
+
+コードとテストはコメントなしでも読める形を優先し、必要な理由や制約だけを[コードコメント規約](docs/guides/code-comments.md)に従って書く。テストの追加や削除は[テスト変更と保持の判断](docs/guides/test-changes.md)を参照する。
 
 ## 配布時の確認
 
