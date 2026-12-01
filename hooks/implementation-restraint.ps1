@@ -10,7 +10,7 @@ if ($restraintEvent -notin @('SessionStart', 'SubagentStart')) {
     throw 'Unsupported hook event.'
 }
 
-$restraintContext = 'Use ~/.claude/CLAUDE.md in the OS user home (not the workspace or CLAUDE_CONFIG_DIR) for permissions and task-specific routes.'
+$restraintContext = 'Use ~/.claude/CLAUDE.md in the OS user home (not the workspace or CLAUDE_CONFIG_DIR) for permissions and task-specific routes. Before editing, read the repo''s relevant implementation/UI rules and a reference file; do not add unrequested safety guards, fallbacks, or extra UI copy; trim them from git diff before committing.'
 
 $restraintResponse = @{
     hookSpecificOutput = @{
