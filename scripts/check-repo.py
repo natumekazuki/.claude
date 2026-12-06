@@ -17,7 +17,7 @@ import tokenize
 NATURAL = "skills/natural-japanese/scripts/"
 CHECKER = "scripts/check-repo.py"
 SHARED = {CHECKER, ".github/workflows/ci.yml", ".githooks/pre-commit"}
-PROVIDER_FILES = {"settings.example.json", "mcp.example.json", "hooks/implementation-restraint.ps1"}
+PROVIDER_FILES = {"settings.example.json", "hooks/implementation-restraint.ps1"}
 DECLARATIONS = (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
 
 
@@ -174,12 +174,12 @@ def natural_japanese_checks(root, env):
 
 
 def provider_checks(root, env):
-    """Validate public settings and the notification hook without reading user configuration."""
+    """Validate public settings, native subagent denial, and the SessionStart hook."""
     settings = json.loads((root / "settings.example.json").read_bytes())
-    mcp = json.loads((root / "mcp.example.json").read_bytes())
-    # Reject a missing sample registration instead of testing only a detached script.
-    if "openaiDeveloperDocs" not in mcp["mcpServers"]:
-        raise ValueError("Public MCP example is missing openaiDeveloperDocs")
+    denied = set(settings.get("permissions", {}).get("deny", ()))
+    # Keep provider-native subagents disabled so delegation stays in WithMate.
+    if not {"Agent", "Task"}.issubset(denied):
+        raise ValueError("settings.example.json must deny Agent and Task tools")
 
     # Send the supported event on stdin and check the actual output envelope.
     for event in ("SessionStart",):

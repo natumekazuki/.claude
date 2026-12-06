@@ -6,7 +6,6 @@
 !/.gitattributes
 !/README.md
 !/CLAUDE.md
-!/mcp.example.json
 !/settings.example.json
 
 # 配布専用の文書・テンプレート・開発メタデータ
@@ -16,12 +15,6 @@
 !/.githooks/
 
 # 利用者の設定と混在し得る領域は、配布するファイル名だけ許可する
-!/agents/
-/agents/*
-!/agents/general_opus.md
-!/agents/general_sonnet.md
-!/agents/general_sonnet_execution.md
-!/agents/read-only.md
 !/hooks/
 /hooks/*
 !/hooks/implementation-restraint.ps1
