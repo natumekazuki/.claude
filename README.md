@@ -6,7 +6,7 @@
 
 | 探したいもの | 場所 |
 | --- | --- |
-| 作業中の判断・必須参照 | [共通入口](CLAUDE.md)、[用途別guide](docs/guides/)、[委譲と作業領域](docs/architecture/subagent-workspace.md) |
+| 作業中の判断・必須参照 | [共通入口](CLAUDE.md)、[用途別guide](docs/guides/) |
 | 専門手順・実行資産 | [配布するSkill](skills/)、[native role](agents/)、[hook登録](settings.example.json)と[スクリプト](hooks/) |
 | 親・子の設定 | [共有config例](settings.example.json)、[MCP設定例](mcp.example.json) |
 | 導入・診断、記入例 | [用途別runbook](docs/runbooks/)、[ADR・レビュー記録・PR本文の記入例](templates/)（任意） |
@@ -40,10 +40,9 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 共通文書の読取先は実行ユーザーのhome直下の `~/.claude/`。直接checkoutするか、別checkoutから次の配布物を同じ相対配置にコピー・linkする。配布元を編集しても、別の端末配置は更新されない。
 
-- `CLAUDE.md`、`docs/guides/` 全体、`docs/architecture/subagent-workspace.md`、`templates/`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `CLAUDE_CONFIG_DIR` の同名文書で埋めない。
+- `CLAUDE.md`、`docs/guides/` 全体、`templates/`、[Glossaryの接続・障害調査runbook](docs/runbooks/withmate-repository-glossary.md) を揃える。別repositoryのrootと下位ディレクトリから、実際に読んだ共通入口・詳細と、そのrepository固有の管理先・互換性定義を確認する。参照が欠けたら配置を修復し、cwdや別の `CLAUDE_CONFIG_DIR` の同名文書で埋めない。
 
-- WithMateのGlossary／SessionのHTTP接続とmanaged `withmate-glossary` SkillはWithMateが供給する。通常の導入で手動登録・forkや短命tokenの永続化はしない。Glossaryの手動STDIOはrunbookの開発・診断用途に限る。通常子の選定・配送は[協同guide](docs/guides/withmate-collaboration.md)、Worktreeの配置先決定と実体の確認は[作業領域guide](docs/architecture/subagent-workspace.md#git-worktreeの配置)に従う。端末固有の方針ファイルは配布・自動移行しない。
-- WithMateでの[メモと共有資料](docs/guides/withmate.md#sessionfolderとcrew-folder)、[自Sessionの固定指示](docs/guides/withmate.md#自sessionのsession-instructions)、[merge先別のPR経路と承認条件](docs/guides/development.md#withmateでのmerge)は各guideに従う。
+- WithMateのGlossary／SessionのHTTP接続とmanaged `withmate-glossary` SkillはWithMateが供給する。通常の導入で手動登録・forkや短命tokenの永続化はしない。Glossaryの手動STDIOはrunbookの開発・診断用途に限る。WithMateの運用原則（統括と委譲・Worktree・マージ・Glossary・Character）は[WithMate運用ガイド](docs/guides/withmate.md)に従う。端末固有の方針ファイルは配布・自動移行しない。
 
 ### 導入と更新
 
@@ -57,11 +56,11 @@ model・tool・設定形式など製品固有の機構は各製品に合わせ�
 
 設定例では `acceptEdits` を使い、WebSearch・WebFetchだけを明示allowする。必要な範囲で `--add-dir <path>` または `/add-dir` を使う。shell・外部writeを包括許可せず、自動許可を作業上の承認と取り違えない。保護path、project・local設定、managed policyを尊重し、実効値は `/status`・`/permissions` で確認する。[Native WindowsではshellをOS sandboxで隔離しない](https://code.claude.com/docs/en/sandboxing)。承認後の子processまで作業範囲に閉じ込める必要があれば、対応する隔離環境が別に必要となる。
 
-個人hookはWindows PowerShell 5.1またはPowerShell 7で、SessionStartのstartup・resume・compactとSubagentStartに共通入口を通知する。[hook登録とtrust](https://code.claude.com/docs/en/hooks)はホストで解決される。`/hooks` の登録・出力は必要なSessionで確認する。通知がなくても個人CLAUDE.mdは別経路で読み込まれ、通知自体は操作を許可・拒否しない。
+個人hookはWindows PowerShell 5.1またはPowerShell 7で、SessionStartのstartup・resume・compactに共通入口を通知する。[hook登録とtrust](https://code.claude.com/docs/en/hooks)はホストで解決される。`/hooks` の登録・出力は必要なSessionで確認する。通知がなくても個人CLAUDE.mdは別経路で読み込まれ、通知自体は操作を許可・拒否しない。
 
 ## 会話をまたぐ記憶
 
-設定例の `autoMemoryEnabled: false` で[auto memory](https://code.claude.com/docs/en/memory#enable-or-disable-auto-memory)を無効にし、個人agentにもpersistent memoryを設定しない。既存の記憶を消す設定ではなく、明示的なCLAUDE.mdの読込やWithMateの[自Sessionの固定指示](docs/guides/withmate.md#自sessionのsession-instructions)とは別である。実効状態は `/memory` で確認する。
+設定例の `autoMemoryEnabled: false` で[auto memory](https://code.claude.com/docs/en/memory#enable-or-disable-auto-memory)を無効にし、個人agentにもpersistent memoryを設定しない。既存の記憶を消す設定ではなく、明示的なCLAUDE.mdの読込やWithMateのSession Instructionsとは別である。実効状態は `/memory` で確認する。
 
 ## MCP接続
 
@@ -76,7 +75,7 @@ claude mcp add-json --scope user openaiDeveloperDocs ($entry | ConvertTo-Json -D
 
 ## modelとrole
 
-Claude nativeの開始値は[設定例](settings.example.json)の親Sonnet 5.5/medium、手動切替のOpus 5.5/low。上位親を今回だけ使う例は `claude --model claude-opus-5-5 --effort low`。子ごとのmodel・effort・toolは [agent定義](agents/)、どの担当に渡すかは[委譲ガイド](docs/architecture/subagent-workspace.md#nativeサブエージェント)を参照する。これはWithMateの通常子を選ぶmodel表ではない。
+Claude nativeの開始値は[設定例](settings.example.json)の親Sonnet 5.5/medium、手動切替のOpus 5.5/low。上位親を今回だけ使う例は `claude --model claude-opus-5-5 --effort low`。子ごとのmodel・effort・toolは [agent定義](agents/) を参照する。これはWithMateの通常子を選ぶmodel表ではない。
 
 設定例の子modelは未指定時の既定であり、組込み担当を含め全員を上書きしない。履歴forkを無効、孫の起動を無効、通常のAgent起動の同時上限を24とする。[Claudeのagent設定](https://code.claude.com/docs/en/sub-agents)に従い、per-call指定・環境変数・同名のproject／managed定義による実効model・toolを確認する。全担当を固定する `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` や一律の `CLAUDE_CODE_EFFORT_LEVEL` で担当別の開始値を潰さない。
 
@@ -100,6 +99,6 @@ Claude nativeの開始値は[設定例](settings.example.json)の親Sonnet 5.5/m
 
 変更が影響する契約を確認する。配布元の文書を確認しただけなら、端末での適用や実動作まで確認したとは扱わない。出力比較が依頼された場合は、[比較手順](docs/runbooks/compare-subagent-roles.md#役割指示を比較する時)を参照する。
 
-モデル実行やsecretを公開CIへ追加しない。確認した対象・条件・結果と判断に響く未確認は既存の[review記録](docs/guides/development.md#sessionfolderのreview記録と対応管理)等に残し、文書の一致を実動作の証拠にしない。
+モデル実行やsecretを公開CIへ追加しない。確認した対象・条件・結果と判断に響く未確認は既存の[review記録](docs/guides/development.md#レビューと修正)等に残し、文書の一致を実動作の証拠にしない。
 
 - 変更に応じて、Markdownの参照、Skillとagentのfrontmatter、設定JSONと対応するhookの入出力を確認する。実設定や会話本文を検証用に出力・転送しない。
