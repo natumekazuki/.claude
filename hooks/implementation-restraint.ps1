@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 $restraintInput = [Console]::In.ReadToEnd() | ConvertFrom-Json
 $restraintEvent = $restraintInput.hook_event_name
-if ($restraintEvent -notin @('SessionStart', 'SubagentStart')) {
+if ($restraintEvent -ne 'SessionStart') {
     throw 'Unsupported hook event.'
 }
 

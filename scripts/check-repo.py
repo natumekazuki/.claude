@@ -181,8 +181,8 @@ def provider_checks(root, env):
     if "openaiDeveloperDocs" not in mcp["mcpServers"]:
         raise ValueError("Public MCP example is missing openaiDeveloperDocs")
 
-    # Send both supported events on stdin and check the actual output envelope.
-    for event in ("SessionStart", "SubagentStart"):
+    # Send the supported event on stdin and check the actual output envelope.
+    for event in ("SessionStart",):
         commands = [hook for group in settings["hooks"][event] for hook in group["hooks"]]
         if not any("hooks/implementation-restraint.ps1" in hook["command"] for hook in commands):
             # Detect drift between the public example and the tested notification script.
