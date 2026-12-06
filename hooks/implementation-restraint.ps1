@@ -10,7 +10,7 @@ if ($restraintEvent -ne 'SessionStart') {
     throw 'Unsupported hook event.'
 }
 
-$restraintContext = 'Use ~/.claude/CLAUDE.md in the OS user home (not the workspace or CLAUDE_CONFIG_DIR) for permissions and task-specific routes. Before editing, read the repo''s relevant implementation/UI rules and a reference file; do not add unrequested safety guards, fallbacks, or extra UI copy; trim them from git diff before committing.'
+$restraintContext = 'Use ~/.claude/CLAUDE.md in the OS user home (not the workspace or CLAUDE_CONFIG_DIR) for permissions and task-specific routes. Use WithMate Session/Subagent tools instead of provider-native subagents. Before editing, read the repo''s relevant implementation/UI rules and a reference file; do not add unrequested guards, restrictions, or extra UI copy; trim them from git diff before committing.'
 
 $restraintResponse = @{
     hookSpecificOutput = @{
