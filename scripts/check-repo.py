@@ -174,12 +174,13 @@ def natural_japanese_checks(root, env):
 
 
 def provider_checks(root, env):
-    """Validate public settings, native subagent denial, and the SessionStart hook."""
+    """Validate public settings, native subagent/schedule denial, and the SessionStart hook."""
     settings = json.loads((root / "settings.example.json").read_bytes())
     denied = set(settings.get("permissions", {}).get("deny", ()))
-    # Keep provider-native subagents disabled so delegation stays in WithMate.
-    if not {"Agent", "Task"}.issubset(denied):
-        raise ValueError("settings.example.json must deny Agent and Task tools")
+    # Keep provider-native subagents and schedules disabled so orchestration stays in WithMate.
+    required_denied = {"Agent", "Task", "CronCreate", "CronList", "CronDelete", "ScheduleWakeup"}
+    if not required_denied.issubset(denied):
+        raise ValueError("settings.example.json must deny Agent, Task, and native schedule tools")
 
     # Send the supported event on stdin and check the actual output envelope.
     for event in ("SessionStart",):

@@ -1,6 +1,6 @@
 # Claude 個人設定（WithMate用）
 
-`natumekazuki/.claude` は、WithMate から利用する Claude 向けの共通作業規約・用途別ガイド・Skill・設定例の配布元である。すべての作業は WithMate 上で行う前提とし、Claude 単体 CLI・アプリや内蔵サブエージェントは使用しない。作業時の常時入口は [CLAUDE.md](CLAUDE.md)。
+`natumekazuki/.claude` は、WithMate から利用する Claude 向けの共通作業規約・用途別ガイド・Skill・設定例の配布元である。すべての作業は WithMate 上で行う前提とし、Claude 単体 CLI・アプリや内蔵のサブエージェント・スケジュール機能は使用しない。作業時の常時入口は [CLAUDE.md](CLAUDE.md)。
 
 ## 構成
 
@@ -25,9 +25,9 @@
 配置先は OS ユーザーホーム直下の `~/.claude/`。
 
 - `CLAUDE.md`、`docs/guides/`、`templates/`、`skills/`、`hooks/` を同じ相対配置で揃える。
-- `settings.json` には [settings.example.json](settings.example.json) から必要な項目を取り込み、`permissions.deny` の `Agent`／`Task` と `CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1` で Claude 内蔵サブエージェントを無効化し、`autoMemoryEnabled: false` で auto memory を無効化する。モデル・Depth・Speed の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する。
+- `settings.json` には [settings.example.json](settings.example.json) から必要な項目を取り込み、`permissions.deny` の `Agent`／`Task`／`CronCreate`／`CronList`／`CronDelete`／`ScheduleWakeup` と `CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1` で Claude 内蔵サブエージェント・スケジュール機能を無効化し、`autoMemoryEnabled: false` で auto memory を無効化する。モデル・Depth・Speed の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する。
 - 配布する Skill は [design-ui-information](skills/design-ui-information/)、[relaygraph](skills/relaygraph/)、および明示起動専用の [japanese-tech-writing-review](skills/japanese-tech-writing-review/)・[natural-japanese](skills/natural-japanese/)（`disable-model-invocation: true` を維持、権利表示は [NOTICE](skills/natural-japanese/NOTICE)・[LICENSE](skills/natural-japanese/LICENSE)）。
 
 ## 検証と pre-commit
 
-[`.githooks/pre-commit`](.githooks/pre-commit) と [CI](.github/workflows/ci.yml) は `python -B -X utf8 scripts/check-repo.py` で差分検査（空白・競合マーカー・管理対象 Python 宣言の docstring）、`natural-japanese` 同梱スクリプトの構文・実行例、`settings.example.json` のサブエージェント拒否設定と `SessionStart` hook の入出力契約を検証する。手動確認は `python -B -X utf8 scripts/check-repo.py --staged`（または `--from master`、`--assets`）を使う。公開 CI にモデル実行や秘密情報は追加しない。
+[`.githooks/pre-commit`](.githooks/pre-commit) と [CI](.github/workflows/ci.yml) は `python -B -X utf8 scripts/check-repo.py` で差分検査（空白・競合マーカー・管理対象 Python 宣言の docstring）、`natural-japanese` 同梱スクリプトの構文・実行例、`settings.example.json` のサブエージェント・スケジュール拒否設定と `SessionStart` hook の入出力契約を検証する。手動確認は `python -B -X utf8 scripts/check-repo.py --staged`（または `--from master`、`--assets`）を使う。公開 CI にモデル実行や秘密情報は追加しない。
