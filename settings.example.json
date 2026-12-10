@@ -8,7 +8,11 @@
     ],
     "deny": [
       "Agent",
-      "Task"
+      "Task",
+      "CronCreate",
+      "CronList",
+      "CronDelete",
+      "ScheduleWakeup"
     ]
   },
   "env": {
