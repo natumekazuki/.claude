@@ -32,7 +32,7 @@ Codex・Claude・OpenCode・Gemini で共通に使う作業規約・用途別ガ
 
 ## WithMateでの配置と設定
 
-配置先は OS ユーザーホーム直下の `~/.claude/`。WithMate の運用手順は `v10.0.0-preview.1` の契約を前提とする。
+配置先は OS ユーザーホーム直下の `~/.claude/`。WithMate の運用手順は `v10.0.0-preview.2` の契約を前提とする。
 
 - `CLAUDE.md`、`docs/guides/`、`templates/`、`skills/`、`hooks/` を同じ相対配置で揃える。
 - `settings.json` には [settings.example.json](settings.example.json) から必要な項目を取り込み、`permissions.deny` の `Agent`／`Task`／`CronCreate`／`CronList`／`CronDelete`／`ScheduleWakeup` と `CLAUDE_CODE_DISABLE_EXPLORE_PLAN_AGENTS=1` で Claude 内蔵サブエージェント・スケジュール機能を無効化し、`autoMemoryEnabled: false` で auto memory を無効化する。モデル・Depth・Speed の選定は WithMate の `Selection Policy` と実カタログで行い、Session／Glossary MCP も WithMate が Turn ごとに供給する。
